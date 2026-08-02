@@ -19,7 +19,7 @@ The proxy is a single Tokio current-thread application:
 - `CONNECT` opens a `tokio::net::TcpStream` to the requested target.
 - `tokio::io::copy_bidirectional` relays bytes until either side closes.
 
-The project depends on the local experimental Tokio checkout at `../refs/tokio/tokio` and enables `--cfg tokio_unstable` in `.cargo/config.toml`, because `tokio::net` for `wasm32-wasip2` is still behind Tokio's unstable WASI support.
+The project uses Tokio 1.52.1 from crates.io and enables `--cfg tokio_unstable` in `.cargo/config.toml`, because `tokio::net` for `wasm32-wasip2` is still behind Tokio's unstable WASI support.
 
 Domain-name targets use `wasi:sockets/ip-name-lookup` directly before connecting by IP address. This avoids Tokio's `ToSocketAddrs` DNS path, which currently tries to spawn a blocking worker thread that is not available on WASIp2.
 
@@ -34,6 +34,9 @@ The resulting module is:
 ```text
 target/wasm32-wasip2/release/socks5-wasip2.wasm
 ```
+
+Tagged GitHub releases publish the prebuilt module as
+`socks5-wasip2.wasm`.
 
 ## Run With Wasmtime
 

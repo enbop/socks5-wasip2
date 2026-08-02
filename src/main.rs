@@ -104,10 +104,10 @@ async fn run(config: Config) -> Result<()> {
         eprintln!("accepted client {peer}");
 
         tokio::spawn(async move {
-            if let Err(err) = handle_client(stream).await {
-                if !err.is_unexpected_eof() {
-                    eprintln!("client {peer}: {err}");
-                }
+            if let Err(err) = handle_client(stream).await
+                && !err.is_unexpected_eof()
+            {
+                eprintln!("client {peer}: {err}");
             }
         });
     }
