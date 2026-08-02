@@ -315,6 +315,9 @@ fn resolve_domain(host: &str, port: u16) -> io::Result<Vec<SocketAddr>> {
             }
             Ok(None) => return Ok(addrs),
             Err(ErrorCode::WouldBlock) => {
+                // WASI poll is synchronous here. On the current-thread Tokio runtime, a slow
+                // DNS lookup can block every proxy task until the lookup or timeout completes.
+                // Replace this with an executor-aware WASI poll bridge when one is available.
                 let ready = poll::poll(&[&pollable, &timeout]);
                 match ready.first().copied() {
                     Some(0) => {}
