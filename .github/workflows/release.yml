@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  WASMTIME_VERSION: "46.0.1"
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -21,8 +24,16 @@ jobs:
         with:
           targets: wasm32-wasip2
 
-      - name: Build WASIp2 release
-        run: cargo build --locked --target wasm32-wasip2 --release
+      - name: Install Wasmtime
+        run: |
+          curl --fail --location --silent --show-error \
+            --output wasmtime.tar.xz \
+            "https://github.com/bytecodealliance/wasmtime/releases/download/v${WASMTIME_VERSION}/wasmtime-v${WASMTIME_VERSION}-x86_64-linux.tar.xz"
+          tar -xJf wasmtime.tar.xz
+          echo "$PWD/wasmtime-v${WASMTIME_VERSION}-x86_64-linux" >> "$GITHUB_PATH"
+
+      - name: Run WASIp2 smoke test
+        run: ./smoke-test.sh
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2

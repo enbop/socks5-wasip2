@@ -2,6 +2,7 @@
 name = "socks5-wasip2"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [dependencies]
 tokio = { version = "1.52.1", default-features = false, features = ["rt", "macros", "net", "io-util"] }
